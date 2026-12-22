@@ -1,0 +1,28 @@
+# --- Yerel calisma alani ve tersine muhendislik ciktilari (repoya girmez) ---
+_work/
+*_base/
+
+# --- Duz metin yayin listeleri (yalnizca yerel; asla public repoya girmez) ---
+Pam3uk_Kaynaklar/
+*.m3u
+*.m3u8
+
+# --- Gizli anahtarlar ve kimlik bilgileri ---
+_private/
+**/_private/
+.env
+*.keystore
+*.jks
+
+# --- Derleme ciktilari / ikili dosyalar ---
+*.apk
+*.idsig
+*.dex
+*.log
+__pycache__/
+*.pyc
+dist/
+build/
+
+# --- Bu depo Pam3uk-Stream (kod/dokuman) deposudur; veri deposu ayri bir git deposudur ---
+Pam3uk_Encrypted_Source/
