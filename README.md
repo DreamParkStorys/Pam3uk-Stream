@@ -135,7 +135,8 @@ PAMUK STREAM 2\
 ```
 
 > Çıktı APK'sı: proje kökünde **`Pam3ukStream-0.0.1.apk`** (`*.apk` git dışıdır; GitHub Release'e yüklenir).
-> GitHub sahibi: **DreamParkStorys** (`_work\github_config.json`).
+> **Yayın adresleri:** kod/doküman → `github.com/DreamParkStorys/Pam3uk-Stream` · veri + sürümler → `github.com/DreamParkStorys/Pam3uk-Stream-Data` (release `v0.0.1`)
+> Ham veri: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc`
 
 ---
 

@@ -1,9 +1,9 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.1 (versionCode 1) · **Doküman revizyonu:** 2026-12-22 (güvenlik/uyum denetimi sonrası)
-> **Son güncelleme:** 2026-12-22
+> **Güncel sürüm:** 0.0.1 (versionCode 1) · **Doküman revizyonu:** 2026-12-23 (GitHub yayını sonrası)
+> **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
-> **Durum:** Uygulama tarafı ve paketlenmiş veri sistemi tamamlandı; güvenlik denetimi uygulandı; başlangıç sürümü `0.0.1` APK'sı üretildi; GitHub hesabı `DreamParkStorys` olarak ayarlandı. Repoların oluşturulup push edilmesi için PAT bekleniyor.
+> **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
 
 ---
 
@@ -31,14 +31,30 @@
 | Paketlenmiş veri | `PAM3UK_ENC_V1:` + SHA-256 anahtar (gömülü `assets/channels.enc`, `radios.enc` + `Pam3uk_Encrypted_Source\channel\`) |
 | Yerel M3U/JSON çıktıları | `Pam3uk_Kaynaklar\` — git dışı |
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
-| Depo mimarisi | **İki public depo:** `Pam3uk-Stream` (kod/doküman) + `Pam3uk-Stream-Data` (veri + Release/APK) |
-| Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — ilk commit atıldı, push yok |
-| Çıktı APK | **`Pam3ukStream-0.0.1.apk`** kökte üretildi (git dışı; Release'e yüklenecek). |
-| Bekleyen iş | GitHub PAT → `publish_github.py` (iki depo + release + APK) → doğrulama |
+| Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
+| Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
+| Çıktı APK | **`Pam3ukStream-0.0.1.apk`** kökte (git dışı) ve GitHub `v0.0.1` release'inde |
+| Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
+| Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.1 — 2026-12-23 (GitHub yayını tamamlandı)
+
+- Kullanıcının verdiği `repo` kapsamlı klasik PAT ile `GET /user` doğrulandı → `DreamParkStorys` (0 public repo).
+- `_work\publish_github.py` çalıştırıldı:
+  - `DreamParkStorys/Pam3uk-Stream` oluşturuldu; `README.md`, `PROGRESS.md`, `LICENSE`, `.gitignore`, `.env.example`, `tools/encrypt.py` yüklendi; ardından `logo.png` eklendi.
+  - `DreamParkStorys/Pam3uk-Stream-Data` oluşturuldu; `README.md`, `LICENSE`, `.gitignore`, `channel/channels.enc`, `channel/radios.enc` yüklendi.
+  - `v0.0.1` release'i açıldı: https://github.com/DreamParkStorys/Pam3uk-Stream-Data/releases/tag/v0.0.1 → `Pam3ukStream-0.0.1.apk` (26,9 MB) eklendi (HTTP 201).
+- Doğrulama:
+  - Ham URL: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` → **HTTP 200**, 97.422 karakter, `PAM3UK_ENC_V1:` öneki.
+  - CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` → **HTTP 200**, 97.422 karakter, `PAM3UK_ENC_V1:` öneki.
+  - `radios.enc` ham URL → HTTP 200, 75.750 karakter.
+  - `api.github.com/repos/DreamParkStorys/Pam3uk-Stream-Data/releases/latest` → `tag_name: v0.0.1`, asset `Pam3ukStream-0.0.1.apk` (26,9 MB).
+- Yerel git: her iki depo `origin/main` ile senkronlandı (`git reset --hard origin/main`); `_private/` ve araç kopyası uzakta yok (0 eşleşme).
+- **Güvenlik:** PAT hiçbir dosyaya yazılmadı; yayın bittikten sonra GitHub'dan iptal edilmesi önerilir.
 
 ### v0.0.1 — 2026-12-22 (başlangıç sürümü ve GitHub hesabı)
 
@@ -200,3 +216,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-22:** `README.md` ve `PROGRESS.md` oluşturuldu; tüm çalışma kayıt altına alındı. GitHub hesabı/PAT bekleniyor.
 - **2026-12-22:** Güvenlik/uyum denetimi yapıldı; kullanıcı kararları doğrultusunda 10 madde uygulandı; iki temiz yerel git deposu başlatıldı. Sıradaki adım: GitHub kullanıcı adı + PAT.
 - **2026-12-22:** GitHub hesabı `DreamParkStorys` olarak belirlendi; başlangıç sürümü `0.0.1` (v0.0.1) yapıldı, `Pam3ukStream-0.0.1.apk` üretildi. Repoların oluşturulup push edilmesi için PAT bekleniyor.
+- **2026-12-23:** PAT ile iki depo oluşturuldu ve yayınlandı; `v0.0.1` release'i + APK eklendi; ham URL ve CDN yedeği 200 döndürüyor. PAT'in iptal edilmesi kullanıcıya hatırlatıldı.
