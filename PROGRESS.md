@@ -1,6 +1,6 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.3 (versionCode 3) · **Doküman revizyonu:** 2026-12-23 (açılır/kapanır sol menü)
+> **Güncel sürüm:** 0.0.4 (versionCode 4) · **Doküman revizyonu:** 2026-12-24 (çökme düzeltmesi + otomatik güncelleme)
 > **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
 > **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
@@ -33,13 +33,30 @@
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
 | Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
 | Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
-| Çıktı APK | **`Pam3ukStream-0.0.3.apk`** kökte (git dışı) ve GitHub `v0.0.3` release'inde |
+| Çıktı APK | **`Pam3ukStream-0.0.4.apk`** kökte (git dışı) ve GitHub `v0.0.4` release'inde |
 | Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
 | Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.4 — 2026-12-24 (çökme düzeltmesi + otomatik güncelleme indirme)
+
+**Çökme nedeni ve düzeltme**
+- v0.0.3'te bir seçeneğe girildiğinde uygulama kapanıyordu. Neden: `Pam3ukMenuUi.MenuToggle` metodunda `.locals 12` olmasına rağmen `v15` kaydedicisi kullanılmıştı → sınıf yüklenirken `VerifyError` ("uygulama durdu").
+- Metot yeniden yazıldı: `.locals 8`, `const/16 v7, 0x8` doğrudan kullanıldı (v15 yok). Derleme ✓.
+- Açılışta menü butonu görünmüyordu ve uygulama eski "landing" ekranıyla açılıyordu. Açılış/landing ekranı devre dışı bırakıldı (`Pam3ukTvRootScreen` içindeki `if (showLandingScreen)` kontrolü her zaman ana ekrana dal açacak şekilde `goto :cond_1b` yapıldı). Uygulama artık doğrudan menülü ana ekran (Canlı TV) ile açılır; `☰ Menü` butonu ilk andan itibaren sol kenardadır.
+
+**Otomatik güncelleme (yeni sürüm indirme + kurulum ekranı)**
+- Yeni `Pam3ukUpdater` sınıfı: `downloadAndInstall()` arka planda `Thread` açar, GitHub API `releases/latest` çağrısıyla ilk asset'in `browser_download_url` adresini alır, APK'yı `getExternalFilesDir/Pam3ukStream-update.apk` konumuna indirir ve `FileProvider` ile `ACTION_VIEW` (apk mime) kurulum ekranını açar. Tüm hatalar yakalanır ve `Toast` ile bildirilir.
+- `Pam3ukUpdater$1` (Runnable) + `Pam3ukToastRunnable` (ana thread'de Toast gösterir) eklendi.
+- `Pam3ukBridge.appContext` alanı eklendi; `Pam3ukAppKt.Pam3ukApp` içinde `LocalContext` ile atandı.
+- Ayarlar > Hakkında/güncelleme satırında yeni sürüm varsa **"Güncellemeyi İndir ve Kur"** butonu (`ExternalSyntheticLambda900` → `Pam3ukUpdater.downloadAndInstall()`) eklendi.
+- `AndroidManifest.xml`: `REQUEST_INSTALL_PACKAGES` izni + `androidx.core.content.FileProvider` (`com.pam3uk.stream.fileprovider`, `@xml/pam3uk_paths`). `res/xml/pam3uk_paths.xml` oluşturuldu (`external-files-path`).
+- Not: İlk kurulumda sistem "Bu kaynaktan bilinmeyen uygulamalara izin ver" onayı isteyebilir.
+
+**Sürüm:** `github_config.json` → `version_name` 0.0.4, `version_code` 4, `release_tag` v0.0.4; APK `Pam3ukStream-0.0.4.apk`. Yamalar: `_work/patch_fix_menu_004.py`, `_work/add_updater.py`.
 
 ### v0.0.3 — 2026-12-23 (açılabilir / kapanabilir sol menü)
 
@@ -267,3 +284,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-23:** PAT ile iki depo oluşturuldu ve yayınlandı; `v0.0.1` release'i + APK eklendi; ham URL ve CDN yedeği 200 döndürüyor. PAT'in iptal edilmesi kullanıcıya hatırlatıldı.
 - **2026-12-23:** Menü revizyonu (v0.0.2) tamamlandı; `Pam3ukStream-0.0.2.apk` üretildi ve `v0.0.2` release'ine yüklendi.
 - **2026-12-23:** Açılır/kapanır sol menü (v0.0.3) tamamlandı; `Pam3ukStream-0.0.3.apk` üretildi ve `v0.0.3` release'ine yüklendi.
+- **2026-12-24:** v0.0.3 çökme nedeni (MenuToggle v15/VerifyError) giderildi; landing ekranı kaldırıldı; otomatik güncelleme indirme/kurulum eklendi → `Pam3ukStream-0.0.4.apk` yayınlandı.
