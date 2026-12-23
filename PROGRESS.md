@@ -1,6 +1,6 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.2 (versionCode 2) · **Doküman revizyonu:** 2026-12-23 (menü revizyonu sonrası)
+> **Güncel sürüm:** 0.0.3 (versionCode 3) · **Doküman revizyonu:** 2026-12-23 (açılır/kapanır sol menü)
 > **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
 > **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
@@ -33,13 +33,28 @@
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
 | Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
 | Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
-| Çıktı APK | **`Pam3ukStream-0.0.2.apk`** kökte (git dışı) ve GitHub `v0.0.2` release'inde |
+| Çıktı APK | **`Pam3ukStream-0.0.3.apk`** kökte (git dışı) ve GitHub `v0.0.3` release'inde |
 | Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
 | Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.3 — 2026-12-23 (açılabilir / kapanabilir sol menü)
+
+- Sol kayar menü (side rail) artık **açılıp kapanabilir**; animasyonlu genişlik değişimi (`animateDpAsState`: açık 210dp ↔ kapalı 0dp) ve `clipToBounds` ile sağa/sola kayma efekti verildi. Tüm sayfalarda (açılış/landing dâhil) geçerli, çünkü kök ekrandaki tek `TvSideNavigationRail` çağrısı bu davranışı kullanır.
+- **Yeni sınıflar:**
+  - `Pam3ukBridge.menuOpenState` — `MutableState<Boolean>`, başlangıç değeri `true` (açık), `SnapshotStateKt.mutableStateOf$default` ile `<clinit>`'de oluşturulur.
+  - `Pam3ukMenuUi.railWidthDP(Composer)F` — `menuOpenState` değerine göre 210dp/0dp hedef genişlik ve `AnimateAsStateKt.animateDpAsState-AjpBEmI` ile animasyonlu Dp değeri döndürür.
+  - `Pam3ukMenuUi.MenuToggle(Composer;II)V` — durum açıkken `◀` (getKeyboardArrowLeft) dikey butonu, kapalıyken `☰ Menü` (getMenu; dikey yazı `M\nE\nN\nÜ`) butonunu `TvCompactChipButton` ile çizer.
+  - `Pam3ukToggleMenuLambda` — `Function0`; `menuOpenState` değerini tersine çevirir.
+- **Değişen dosyalar:**
+  - `TvCommonComponentsKt.smali`: `TvSideNavigationRail` içindeki sabit `210dp` genişlik, `Pam3ukMenuUi.railWidthDP(...)` + `ClipKt.clipToBounds` ile değiştirildi.
+  - `LandingAndChannelScreensKt.smali`: `TvSideNavigationRail(...)` çağrısının hemen ardından `Pam3ukMenuUi.MenuToggle(...)` çağrısı eklendi (menü açıkken sağ kenarında ◀, kapalıyken sol kenarda Menü).
+- **Hata giderme:** `MenuToggle` içinde `p0`'ın `move-object v5, p0` (12x formatı, v0–v15) ile kullanılabilmesi için `.locals 16` → `.locals 12` yapıldı; `animateDpAsState` varsayılan bitmaskesi `0xe` kullanıldı.
+- **Sürüm:** `github_config.json` → `version_name` 0.0.3, `version_code` 3, `release_tag` v0.0.3; APK `Pam3ukStream-0.0.3.apk` üretildi ve `v0.0.3` release'ine yüklendi.
+- Yamalar: `_work/patch_collapsible_menu.py`.
 
 ### v0.0.2 — 2026-12-23 (menü yapısı revizyonu)
 
@@ -251,3 +266,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-22:** GitHub hesabı `DreamParkStorys` olarak belirlendi; başlangıç sürümü `0.0.1` (v0.0.1) yapıldı, `Pam3ukStream-0.0.1.apk` üretildi. Repoların oluşturulup push edilmesi için PAT bekleniyor.
 - **2026-12-23:** PAT ile iki depo oluşturuldu ve yayınlandı; `v0.0.1` release'i + APK eklendi; ham URL ve CDN yedeği 200 döndürüyor. PAT'in iptal edilmesi kullanıcıya hatırlatıldı.
 - **2026-12-23:** Menü revizyonu (v0.0.2) tamamlandı; `Pam3ukStream-0.0.2.apk` üretildi ve `v0.0.2` release'ine yüklendi.
+- **2026-12-23:** Açılır/kapanır sol menü (v0.0.3) tamamlandı; `Pam3ukStream-0.0.3.apk` üretildi ve `v0.0.3` release'ine yüklendi.
