@@ -1,6 +1,6 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.1 (versionCode 1) · **Doküman revizyonu:** 2026-12-23 (GitHub yayını sonrası)
+> **Güncel sürüm:** 0.0.2 (versionCode 2) · **Doküman revizyonu:** 2026-12-23 (menü revizyonu sonrası)
 > **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
 > **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
@@ -33,13 +33,46 @@
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
 | Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
 | Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
-| Çıktı APK | **`Pam3ukStream-0.0.1.apk`** kökte (git dışı) ve GitHub `v0.0.1` release'inde |
+| Çıktı APK | **`Pam3ukStream-0.0.2.apk`** kökte (git dışı) ve GitHub `v0.0.2` release'inde |
 | Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
 | Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.2 — 2026-12-23 (menü yapısı revizyonu)
+
+**Sol kayar menü**
+- Menü yalnızca 5 sekmeden oluşur: **Canlı TV · Radyo · Favorilerim · Oynatma Listeleri · Ayarlar**. (`MainNavTab.$ENTRIES` bu 5 sekmeyle sınırlandı; `$VALUES` hâlâ 9 sekmeyi içerir, `values()` sıralaması bozulmadı.)
+- **Kaldırılanlar:** Kanal Ara, Bölünmüş Ekran, Yayın Rehberi, M3U ve Dosya, sabit menü bölümü (ayırıcı çizgi + "Uyku" satırı).
+- **Yeniden adlandırma:** "Özel M3U" → **"Oynatma Listeleri"**.
+- **Ayarlar** en alta eklendi.
+
+**Ayarlar menüsü**
+- Yeni **"Kısayollar"** bölümü eklendi: **Yayın Rehberi**, **M3U ve Dosya**, **Uyku** (yeni `TvSettingsScreenKt$TvSettingsScreen$1$7` sınıfı + `ExternalSyntheticLambda0/1` + `Pam3ukSettingsSleepLambda`).
+- Eski "Yayın Rehberi (EPG)" ayar bölümü (XMLTV adresi, hatırlatıcılar) aynen korundu.
+
+**Üst başlık (saatin yanı)**
+- Saatin solundaki 3. hızlı eylem ikonu `getSettingsRemote` → `getSettings`, etiketi "M3U / QR" → **"Ayarlar"**; tıklanınca `MainNavTab.SETTINGS` seçilir (lambda94 değişti).
+- Radyo başlığındaki "Uyku" pill'i → **"Ayarlar"** pill'i (ikon `getSettings`), tıklanınca Ayarlar açılır (`ExternalSyntheticLambda900` + `pam3ukOpenSettings`).
+
+**Oynatıcı seçenekleri**
+- **Yayın Rehberi**: oynatma kapanır ve `MainNavTab.EPG_GUIDE` sekmesi açılır (`TvViewModel.openEpgGuideFromPlayer`, `Pam3ukBridge.openEpgGuide`, `Pam3ukEpgOptionLambda`).
+- **Uyku**: `TvViewModel.cycleSleepTimer()` çağrılır (`Pam3ukBridge.cycleSleep`, `Pam3ukSleepOptionLambda`).
+- Yeni statik köprü sınıfı: **`Pam3ukBridge`** (`viewModel` alanı Landing'e bağlanır: `LandingAndChannelScreensKt` içinde `sput-object v6, Pam3ukBridge->viewModel`).
+- **Düzeltme:** ilk denemede eklenen blok "Oynatıcıdan çık" öğesinden sonra kalmıştı (liste sırası bozulacaktı); blok "Kanalı gizle" öğesinden önceye, `getClear()` öğesinin hemen öncesine taşındı.
+
+**Hata giderme (derleme)**
+- Enjeksiyon bloğunda `getgetCalendarMonth()` (çift get) hatası düzeltildi.
+- `v68..v76` yüksek v register'ları için `const/4` → `const/16` kullanıldı; register aralığı aşıldığı için `invoke-virtual {v68}` → `invoke-virtual/range {v68 .. v68}` yapıldı.
+- apktool 3 artımlı derleme önbelleği nedeniyle sürüm düşmesi: `apply_github.py` her derlemede `apktool_out/build` klasörünü siliyor.
+- `_work/apktool_out_v001_backup` yedek klasörü yer açmak için silindi.
+
+**Sürüm**
+- `github_config.json`: `version_name` = 0.0.2, `version_code` = 2, `release_tag` = v0.0.2.
+- APK: `Pam3ukStream-0.0.2.apk` (versionCode 2, versionName 0.0.2), imza doğrulandı.
+- Bu sürümün smali yamaları: `_work/patch_menu.py`, `_work/add_epg_section.py`, `_work/add_player_options.py`, `_work/add_settings_sleep_radio.py`, `_work/rebuild_shortcuts.py`.
 
 ### v0.0.1 — 2026-12-23 (GitHub yayını tamamlandı)
 
@@ -217,3 +250,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-22:** Güvenlik/uyum denetimi yapıldı; kullanıcı kararları doğrultusunda 10 madde uygulandı; iki temiz yerel git deposu başlatıldı. Sıradaki adım: GitHub kullanıcı adı + PAT.
 - **2026-12-22:** GitHub hesabı `DreamParkStorys` olarak belirlendi; başlangıç sürümü `0.0.1` (v0.0.1) yapıldı, `Pam3ukStream-0.0.1.apk` üretildi. Repoların oluşturulup push edilmesi için PAT bekleniyor.
 - **2026-12-23:** PAT ile iki depo oluşturuldu ve yayınlandı; `v0.0.1` release'i + APK eklendi; ham URL ve CDN yedeği 200 döndürüyor. PAT'in iptal edilmesi kullanıcıya hatırlatıldı.
+- **2026-12-23:** Menü revizyonu (v0.0.2) tamamlandı; `Pam3ukStream-0.0.2.apk` üretildi ve `v0.0.2` release'ine yüklendi.
