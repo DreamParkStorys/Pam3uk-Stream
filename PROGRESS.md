@@ -1,6 +1,6 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.6 (versionCode 6) · **Doküman revizyonu:** 2026-12-24 (landing geri, menü varsayılan kapalı, buton temizliği, yumuşak kayma animasyonu)
+> **Güncel sürüm:** 0.0.7 (versionCode 7) · **Doküman revizyonu:** 2026-12-24 (logolu açılış ekranı, landing menüsü, '>' / '<' butonu)
 > **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
 > **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
@@ -33,13 +33,21 @@
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
 | Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
 | Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
-| Çıktı APK | **`Pam3ukStream-0.0.6.apk`** kökte (git dışı) ve GitHub `v0.0.6` release'inde |
+| Çıktı APK | **`Pam3ukStream-0.0.7.apk`** kökte (git dışı) ve GitHub `v0.0.7` release'inde |
 | Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
 | Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.7 — 2026-12-24 (logolu açılış ekranı + karşılama ekranında menü + '>' / '<' butonu)
+
+- **Logolu açılış (splash):** `Pam3ukSplashKt.show(Activity)` — `MainActivity.onCreate` içinde `setContent` sonrasında çağrılır. `android.R.id.content` üzerine tam ekran `ImageView` ekler: arka plan `#0A0A14`, görsel `R.drawable.pam3uk_mark` (512px logo, `CENTER_INSIDE`, 120dp iç boşluk). 1400 ms görünür kalır, 400 ms'de `alpha → 0` ile söner (`ViewPropertyAnimator.withEndAction` → `Pam3ukSplashKt$1` view'ı kaldırır). Tüm istisnalar yakalanır (splash başarısız olsa bile uygulama açılışı etkilenmez).
+- **Karşılama (Ana Ekran) menüsü:** `Pam3ukLandingMenuKt.LandingMenu(state, focusRequester, composer)` eklendi; `LandingAndChannelScreensKt$Pam3ukLandingScreen$4.invoke` içinde Column tamamlandıktan sonra (`:goto_12` öncesi) çağrılır. `TvSideNavigationRail` + `Pam3ukMenuUi.MenuToggle` çizer. Yeni lambdalar: `Pam3ukSelectTabLambda` (F1 → `viewModel.selectTab`), `Pam3ukNoOpLambda` (F0), `Pam3ukRailFocusLambda` (F1); uyku için mevcut `Pam3ukSleepOptionLambda` kullanıldı.
+- **Buton:** `Pam3ukMenuUi.MenuToggle` — açıkken `getKeyboardArrowLeft` (<), kapalıyken `getKeyboardArrowRight` (>); metin boş (`""`). Önceki dikey "MENÜ" yazısı kaldırıldı.
+- **Hata giderme (derleme):** `LandingAndChannelScreensKt$Pam3ukLandingScreen$4` içindeki çağrıda `p2` 35c listede kullanılamıyordu → `move-object/from16 v3, p2` + `invoke-static {v1, v2, v3, v4}`; `Pam3ukLandingMenuKt.LandingMenu` içinde `.locals 16` ile p* kaydedicileri v16+ olduğundan parametreler `move-object/from16` ile düşük kaydedicilere taşındı ve `invoke-static/range {v0..v15}` kullanıldı.
+- **Sürüm:** `github_config.json` 0.0.7 / versionCode 7 / v0.0.7. APK: `Pam3ukStream-0.0.7.apk`. Yama: `_work/patch_007.py`.
 
 ### v0.0.6 — 2026-12-24 (landing geri, varsayılan kapalı menü, temiz buton, yumuşak kayma animasyonu)
 
@@ -309,3 +317,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-24:** v0.0.3 çökme nedeni (MenuToggle v15/VerifyError) giderildi; landing ekranı kaldırıldı; otomatik güncelleme indirme/kurulum eklendi → `Pam3ukStream-0.0.4.apk` yayınlandı.
 - **2026-12-24:** v0.0.4 açılışta çökme raporu üzerine animasyonlu genişlik çağrısı kaldırıldı (statik 210dp/0dp), çökme tanı kaydı eklendi → `Pam3ukStream-0.0.5.apk` yayınlandı.
 - **2026-12-24:** v0.0.5 kullanıcı testi olumlu (açıldı). Landing geri getirildi, menü varsayılan kapalı yapıldı, buton üçgeni kaldırıldı, ValueAnimator ile yumuşak kayma eklendi → `Pam3ukStream-0.0.6.apk` yayınlandı.
+- **2026-12-24:** v0.0.7 — logolu açılış ekranı eklendi, karşılama ekranına açılır/kapanır menü + buton eklendi, buton kapalıyken ">" açıkken "<" olarak sadeleştirildi → `Pam3ukStream-0.0.7.apk` yayınlandı.
