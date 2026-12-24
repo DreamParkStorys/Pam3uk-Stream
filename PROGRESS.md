@@ -1,6 +1,6 @@
 # Pam3uk Stream — İlerleme ve Değişiklik Günlüğü
 
-> **Güncel sürüm:** 0.0.4 (versionCode 4) · **Doküman revizyonu:** 2026-12-24 (çökme düzeltmesi + otomatik güncelleme)
+> **Güncel sürüm:** 0.0.5 (versionCode 5) · **Doküman revizyonu:** 2026-12-24 (açılış çökmesi için kararlılık yaması + tanı kaydı)
 > **Son güncelleme:** 2026-12-23
 > **Proje klasörü:** `D:\AI - PROJELERIM\PAMUK STREAM 2`
 > **Durum:** Yayınlandı. İki GitHub deposu (`DreamParkStorys/Pam3uk-Stream` ve `DreamParkStorys/Pam3uk-Stream-Data`) oluşturuldu, dosyalar yüklendi, `v0.0.1` release'i ve APK eklendi; ham veri URL'si ve CDN yedeği HTTP 200 döndürüyor.
@@ -33,13 +33,21 @@
 | GitHub ayarı | `_work\github_config.json` → `owner: "DreamParkStorys"`, `repo: "Pam3uk-Stream-Data"`, `branch: "main"` |
 | Depo mimarisi | **İki public depo (yayında):** `DreamParkStorys/Pam3uk-Stream` (kod/doküman) + `DreamParkStorys/Pam3uk-Stream-Data` (veri + Release/APK) |
 | Yerel git | `Pam3uk-Stream` (kök) ve `Pam3uk-Stream-Data` (`Pam3uk_Encrypted_Source\`) — `origin/main` ile senkron; `origin` uzak adresleri tanımlı |
-| Çıktı APK | **`Pam3ukStream-0.0.4.apk`** kökte (git dışı) ve GitHub `v0.0.4` release'inde |
+| Çıktı APK | **`Pam3ukStream-0.0.5.apk`** kökte (git dışı) ve GitHub `v0.0.5` release'inde |
 | Veri URL'leri | Ham: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc` |
 | Bekleyen iş | Güvenlik: kullanıcı PAT'i GitHub'dan iptal etmeli. Sonraki hedef: menü / M3U revizyonu ve hız iyileştirmeleri |
 
 ---
 
 ## 3. Değişiklik Günlüğü
+
+### v0.0.5 — 2026-12-24 (açılış çökmesi kararlılık yaması + çökme tanı kaydı)
+
+- Kullanıcı raporu: v0.0.4 kurulunca uygulama açılmadan kapanıyor ("sürekli duruyor").
+- Şüpheli nokta: v0.0.3'te `TvSideNavigationRail` içine eklenen animasyonlu genişlik çağrısı (`Pam3ukMenuUi.railWidthDP(Composer)` → `AnimateAsStateKt.animateDpAsState-AjpBEmI`). Bu, v0.0.3'te menü ilk çizildiğinde çökmeye, v0.0.4'te landing kaldırıldığı için açılışta çökmeye yol açıyor olabilir.
+- Yapılan: `Pam3ukMenuUi.railWidthDP()` **Composer'siz, animasyonsuz** hale getirildi (açıkken 210dp, kapalıyken 0dp). `TvCommonComponentsKt` içindeki çağrı `invoke-static {}, ...->railWidthDP()F` olarak güncellendi. Menünün aç/kapan davranışı ve `◀`/`☰ Menü` butonları duruyor; kayma animasyonu geçici olarak yok.
+- **Tanı:** `Pam3ukCrashDiag` + `Pam3ukCrashDiag$1` eklendi; `Pam3ukApp` başlangıcında `install(context)` çağrılıyor. Yakalanmamış bir istisna olursa yığın izi `Android/data/com.pam3uk.stream/files/pam3uk_crash_latest.txt` dosyasına yazılır (erişilemezse uygulamanın iç `files` klasörüne) ve ardından önceki (sistem) işleyiciye devredilir. Böylece sorun sürerse dosya içeriği ile kesin neden görülebilecek.
+- Sürüm: `github_config.json` 0.0.5 / versionCode 5 / v0.0.5. APK: `Pam3ukStream-0.0.5.apk`. Yama: `_work/patch_005.py`.
 
 ### v0.0.4 — 2026-12-24 (çökme düzeltmesi + otomatik güncelleme indirme)
 
@@ -285,3 +293,4 @@ KURALLAR: Daima Türkçe iletişim. README.md ve PROGRESS.md her oturumda okunur
 - **2026-12-23:** Menü revizyonu (v0.0.2) tamamlandı; `Pam3ukStream-0.0.2.apk` üretildi ve `v0.0.2` release'ine yüklendi.
 - **2026-12-23:** Açılır/kapanır sol menü (v0.0.3) tamamlandı; `Pam3ukStream-0.0.3.apk` üretildi ve `v0.0.3` release'ine yüklendi.
 - **2026-12-24:** v0.0.3 çökme nedeni (MenuToggle v15/VerifyError) giderildi; landing ekranı kaldırıldı; otomatik güncelleme indirme/kurulum eklendi → `Pam3ukStream-0.0.4.apk` yayınlandı.
+- **2026-12-24:** v0.0.4 açılışta çökme raporu üzerine animasyonlu genişlik çağrısı kaldırıldı (statik 210dp/0dp), çökme tanı kaydı eklendi → `Pam3ukStream-0.0.5.apk` yayınlandı.
