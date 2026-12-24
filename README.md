@@ -1,6 +1,6 @@
 # Pam3uk Stream
 
-> **Sürüm:** 0.0.4 (versionCode 4) — **Son güncelleme:** 2026-12-24
+> **Sürüm:** 0.0.5 (versionCode 5) — **Son güncelleme:** 2026-12-24
 > **Paket adı:** `com.pam3uk.stream`
 > **Platform:** Android TV / Android telefon (minSdk 28, targetSdk 34, yatay arayüz, D-pad + dokunmatik)
 > **Lisans:** MIT (bkz. `LICENSE`)
@@ -58,23 +58,24 @@ Proje klasörü: `D:\AI - PROJELERIM\PAMUK STREAM 2`
 ### 4.3 Dağıtım ve Güncelleme
 - Sürüm denetimi: `api.github.com/repos/<kullanici>/Pam3uk-Stream-Data/releases/latest` — yeni sürüm varsa uygulama "Yeni sürüm var" mesajı verir ve release sayfasını açar.
 - Sürüm paketi: GitHub Releases'e eklenen APK.
-- Sürüm bilgisi uygulama içinde: "Pam3uk Stream • v0.0.4".
+- Sürüm bilgisi uygulama içinde: "Pam3uk Stream • v0.0.5".
 
-### 4.5 Menü ve Gezinme (v0.0.4)
+### 4.5 Menü ve Gezinme (v0.0.5)
 - **Sol kayar menü** (5 sekme): Canlı TV · Radyo · Favorilerim · Oynatma Listeleri · **Ayarlar** (en altta; sabit menü bölümü ve ayırıcı çizgi kaldırıldı).
 - **Sağ üst başlık**: saat + hızlı eylemler (test, 2x2 ekran, Ara, **Ayarlar**). Ayarlar simgesi saatin solundadır; radyo başlığında da aynı düzen vardır.
 - **Ayarlar > Kısayollar**: Yayın Rehberi · M3U ve Dosya · Uyku.
 - **Oynatıcı seçenekleri**: Kalite, Ses, Altyazı, Ölçek, Gece modu, Önceki kanal, PiP, 2x2 ekran, Kanal numarası, Kanalı gizle, **Yayın Rehberi**, **Uyku**, Oynatıcıdan çık.
 
-### 4.6 Açılabilir / Kapanabilir Sol Menü (v0.0.4)
+### 4.6 Açılabilir / Kapanabilir Sol Menü (v0.0.5)
 - Sol kayar menü artık açılıp kapanabilir; açılma/kapanma **yumuşak animasyonla** (genişlik animasyonu + kırpma) yapılır.
 - **Kapalıyken:** ekranın sol kenarında dikey **"Menü"** butonu görünür (☰ simgesi + dikey M/E/N/Ü yazısı). Basınca menü sağa doğru açılır.
 - **Açıkken:** menünün sağ kenarında **◀ (sola bakan ok)** dikey butonu görünür; basınca menü sola doğru kapanır.
+- v0.0.5'te kararlılık için genişlik animasyonu geçici olarak kaldırıldı; menü aç/kapan anında olur, kayma animasyonu sonraki sürümde güvenli biçimde geri eklenecek.
 - Menü başlangıçta açık gelir; tüm sayfalarda (açılış/landing ekranı dâhil) aynı davranış geçerlidir.
 - Teknik: `Pam3ukBridge.menuOpenState` (Compose `MutableState<Boolean>`), `Pam3ukMenuUi.railWidthDP` (`animateDpAsState` ile 210dp ↔ 0dp), `Pam3ukMenuUi.MenuToggle` + `Pam3ukToggleMenuLambda`; `LandingAndChannelScreensKt` içinde menü çağrısının hemen sağında toggle butonu.
-- **v0.0.4:** Ayrı açılış (landing) ekranı kaldırıldı; uygulama açılır açılmaz menülü ana ekran (Canlı TV) gelir, menü butonu ilk andan itibaren görünür.
+- **v0.0.5:** Ayrı açılış (landing) ekranı kaldırıldı; uygulama açılır açılmaz menülü ana ekran (Canlı TV) gelir, menü butonu ilk andan itibaren görünür.
 
-### 4.7 Otomatik Güncelleme İndirme (v0.0.4)
+### 4.7 Otomatik Güncelleme İndirme (v0.0.5)
 - **Ayarlar > Hakkında / Güncelleme** bölümünde yeni sürüm bulunduğunda iki buton görünür: "Sürüm Sayfasını Aç" ve **"Güncellemeyi İndir ve Kur"**.
 - "Güncellemeyi İndir ve Kur" tıklanınca uygulama arka planda GitHub'daki en son release'in APK'sını indirir (`getExternalFilesDir/Pam3ukStream-update.apk`), ardından sistem kurulum ekranını açar. Tarayıcı veya manuel dosya indirme gerekmez.
 - Android 8+ için `REQUEST_INSTALL_PACKAGES` izni ve `FileProvider` (`com.pam3uk.stream.fileprovider`) eklendi. Kurulum ekranında ilk seferde "Bu kaynaktan bilinmeyen uygulamalara izin ver" onayı gerekebilir.
@@ -90,7 +91,7 @@ Proje klasörü: `D:\AI - PROJELERIM\PAMUK STREAM 2`
 ## 5. Kullanım Yöntemi (Kılavuz)
 
 ### 5.1 Kurulum
-1. `Pam3ukStream-0.0.4.apk` dosyasını Android TV kutusuna veya telefona kopyalayın (veya GitHub Releases sayfasından indirin).
+1. `Pam3ukStream-0.0.5.apk` dosyasını Android TV kutusuna veya telefona kopyalayın (veya GitHub Releases sayfasından indirin).
 2. "Bilinmeyen kaynaklardan yükleme" iznini verip APK'yı kurun.
 3. Uygulama "Pam3uk Stream" adıyla, `logo.png` ikonuyla kurulur.
 
@@ -154,8 +155,8 @@ PAMUK STREAM 2\
     └── rebrand_text.py           ← marka metin/isim dönüşümü
 ```
 
-> Çıktı APK'sı: proje kökünde **`Pam3ukStream-0.0.4.apk`** (`*.apk` git dışıdır; GitHub Release'e yüklenir).
-> **Yayın adresleri:** kod/doküman → `github.com/DreamParkStorys/Pam3uk-Stream` · veri + sürümler → `github.com/DreamParkStorys/Pam3uk-Stream-Data` (release `v0.0.4`)
+> Çıktı APK'sı: proje kökünde **`Pam3ukStream-0.0.5.apk`** (`*.apk` git dışıdır; GitHub Release'e yüklenir).
+> **Yayın adresleri:** kod/doküman → `github.com/DreamParkStorys/Pam3uk-Stream` · veri + sürümler → `github.com/DreamParkStorys/Pam3uk-Stream-Data` (release `v0.0.5`)
 > Ham veri: `raw.githubusercontent.com/DreamParkStorys/Pam3uk-Stream-Data/main/channel/channels.enc` · CDN yedek: `cdn.jsdelivr.net/gh/DreamParkStorys/Pam3uk-Stream-Data@main/channel/channels.enc`
 
 ---
